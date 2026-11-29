@@ -186,6 +186,7 @@
     root.style.setProperty('--verse-font-family', activeSettings.fontFamily);
     root.style.setProperty('--verse-font-weight', safe.clamp(activeSettings.fontWeight, 400, 800, 400));
     root.style.setProperty('--verse-font-size', `${safe.clamp(activeSettings.fontSize, 18, 96, 52)}px`);
+    root.style.setProperty('--verse-reference-size', `${safe.clamp(activeSettings.referenceSize, 14, 64, 32)}px`);
     root.style.setProperty('--verse-text-color', activeSettings.textColor);
     const cardColor = activeSettings.cardBackgroundColor || activeSettings.backgroundColor;
     const cardOpacity = activeSettings.cardBackgroundOpacity ?? activeSettings.backgroundOpacity;

@@ -650,6 +650,7 @@ function getThemeDefaults() {
 function updateSettingOutputs() {
   const units = {
     "font-size": " px",
+    "reference-size": " px",
     "line-height": "",
     "letter-spacing": " px",
     "background-opacity": "%",
@@ -743,6 +744,7 @@ function syncThemeSettingsUI() {
     verticalAlign: themeSettings.verticalAlign,
     fontWeight: themeSettings.fontWeight,
     fontSize: themeSettings.fontSize,
+    referenceSize: themeSettings.referenceSize,
     textColor: themeSettings.textColor,
     textAlign: themeSettings.textAlign,
     lineHeight: themeSettings.lineHeight,
@@ -834,6 +836,7 @@ function updateThemeSettings() {
     fontFamily: controls.fontFamily.value,
     fontWeight: Number(controls.fontWeight.value),
     fontSize: Number(controls.fontSize.value),
+    referenceSize: Number(controls.referenceSize.value),
     textColor: controls.textColor.value,
     textAlign: controls.textAlign.value,
     lineHeight: Number(controls.lineHeight.value),
@@ -914,6 +917,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       fontFamily: $("font-family"),
       fontWeight: $("font-weight"),
       fontSize: $("font-size"),
+      referenceSize: $("reference-size"),
       textColor: $("text-color"),
       textAlign: $("text-align"),
       lineHeight: $("line-height"),
@@ -1053,6 +1057,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     [
       controls.fontSize,
+      controls.referenceSize,
       controls.lineHeight,
       controls.letterSpacing,
       controls.backgroundOpacity,

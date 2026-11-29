@@ -1,4 +1,5 @@
 window.BibleThemeDefaults = {
+    referenceSize: 32,
     horizontalAlign: 'center',
     verticalAlign: 'center',
     autoFit: true,
