@@ -416,11 +416,15 @@ function selectPassage(
   setClearButton(elements.bookSearch, elements.bookSearchClear);
   elements.bookDropdown.classList.remove("visible");
   populateChapters(chapterNumber);
+  elements.bookSearch.blur();
   populateVerses(verseNumber);
   updatePreview();
   if (isVisible) sendCurrentVerse();
-  if (options.closeTextSearch)
+  if (options.closeTextSearch) {
+    clearTimeout(searchTimer);
     elements.textDropdown.classList.remove("visible");
+    elements.textSearch.blur();
+  }
   updateBookmarkButton();
   saveState();
 }
@@ -970,7 +974,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ),
     );
     elements.bookSearch.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && bookResults[0]) {
+      if (event.key === "Enter" && !event.isComposing && elements.bookDropdown.classList.contains("visible") && bookResults[0]) {
         event.preventDefault();
         selectPassage(bookResults[0].id, 1, 1);
       }
@@ -1018,7 +1022,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       searchBible(elements.textSearch.value),
     );
     elements.textSearch.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" && textResults[0]) {
+      if (event.key === "Enter" && !event.isComposing && elements.textDropdown.classList.contains("visible") && textResults[0]) {
         event.preventDefault();
         const result = textResults[0];
         selectPassage(result.bookId, result.chapter, result.verse, {
@@ -1027,6 +1031,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       if (event.key === "Escape")
         elements.textDropdown.classList.remove("visible");
+    });
+    window.addEventListener("blur", () => {
+      clearTimeout(searchTimer);
+      elements.bookDropdown.classList.remove("visible");
+      elements.textDropdown.classList.remove("visible");
+      elements.bookSearch.blur();
+      elements.textSearch.blur();
     });
     document.addEventListener("click", (event) => {
       if (

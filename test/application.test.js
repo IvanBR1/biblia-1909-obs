@@ -160,7 +160,7 @@ test('historial guarda emisiones sin límite y conserva marcadores al limpiar', 
     populateChapters = () => { currentChapter = 1; };
     populateVerses = number => { currentVerse = number; };
     updatePreview = () => {};
-    elements.bookSearch = {};
+    elements.bookSearch = { blur() {} };
     elements.bookSearchClear = {};
     elements.bookDropdown = { classList: { remove() {} } };
     navigate(1);
